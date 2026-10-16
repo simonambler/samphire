@@ -160,6 +160,12 @@ provide('listSelection', selection);
         position: relative;
     }
 
+    /* Set --y-list-gap on a list to add space between its items,
+        but not before the first or after the last item. */
+    .y-list > :deep(.y-list-item + .y-list-item) {
+        margin-block-start: var(--y-list-gap, 0);
+    }
+
     .y-list-buttons {
         display: flex;
         justify-content: center;
