@@ -58,7 +58,7 @@
             <button class="menubar_button" @click="editor.chain().focus().redo().run()" :disabled="!editor.can().redo()">
                 <font-awesome-icon icon="redo" />
             </button>
-            <button class="menubar_button" @click="saveContent">
+            <button class="menubar_button" @click="() => { saveContent(); editor.commands.blur(); isFocused = false; }">
                 <font-awesome-icon icon="save" />
             </button>
         </div>
