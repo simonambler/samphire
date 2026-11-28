@@ -17,8 +17,8 @@
 -->
 
 <template>
-    <div ref="root" :id="id" @focusin="isFocused = true" @focusout="handleFocusOut">
-        <div v-if="editor" :class="{ 'menubar': true, 'is-focused': isFocused, 'is-hidden': !isFocused }">
+    <div ref="root" :id="id" class="y-text" @focusin="isFocused = true" @focusout="handleFocusOut">
+        <div v-if="editor" :class="{ 'menubar': true, 'is-focused': isFocused, 'is-hidden': !isFocused }" @mousedown.prevent>
             <button class="menubar_button" :class="{ 'is-active': editor.isActive('bold') }" @click="editor.chain().focus().toggleBold().run()">
                 <font-awesome-icon icon="bold" />
             </button>
@@ -55,7 +55,7 @@
             <button class="menubar_button" @click="editor.chain().focus().undo().run()" :disabled="!editor.can().undo()">
                 <font-awesome-icon icon="undo" />
             </button>
-            <button class="menubar_button" @click="editor.chain().focus().redo().run()" :disabled="!editor.can().undo()">
+            <button class="menubar_button" @click="editor.chain().focus().redo().run()" :disabled="!editor.can().redo()">
                 <font-awesome-icon icon="redo" />
             </button>
             <button class="menubar_button" @click="saveContent">
@@ -71,7 +71,6 @@ import { createApp, ref, inject, onMounted, onBeforeUnmount, useSlots, h } from 
 
 import { Editor, EditorContent } from '@tiptap/vue-3'
 import StarterKit from '@tiptap/starter-kit'
-import Underline from '@tiptap/extension-underline'
 
 import { library } from '@fortawesome/fontawesome-svg-core';
 import {
@@ -141,10 +140,10 @@ const saveContent = () => {
 };
 
 const handleFocusOut = (e) => {
-    isFocused.value = false;
     if (!root.value.contains(e.relatedTarget)) {
         saveContent();
     }
+    isFocused.value = false;
 };
 
 onMounted(() => {
@@ -154,7 +153,7 @@ onMounted(() => {
     }).mount(wrapper).$el.innerHTML;
     editor.value = new Editor({
         content: content,
-        extensions: [StarterKit, Underline],
+        extensions: [StarterKit],
         editable: !readonly
     });
     // Store the initial content as the last saved content
@@ -170,18 +169,35 @@ onBeforeUnmount(() => {
 <style scoped>
 @layer sfc {
 
+    .y-text {
+        position: relative;
+        display: flow-root;
+    }
+
     .menubar {
-        margin-bottom: 1rem;
+        position: absolute;
+        top: 0;
+        left: 10px;
+        z-index: 1;
+        transform: translateY(-100%);
+        margin-bottom: 0;
+        padding: .2rem;
+        background-color: #fff;
+        border: 1px solid #000;
+        border-radius: 4px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
         -webkit-transition: visibility .2s .4s, opacity .2s .4s;
         transition: visibility .2s .4s, opacity .2s .4s
     }
 
     .menubar.is-hidden {
+        display: none;
         visibility: hidden;
         opacity: 0
     }
 
     .menubar.is-focused {
+        display: block;
         visibility: visible;
         opacity: 1;
         -webkit-transition: visibility .2s, opacity .2s;
@@ -208,6 +224,11 @@ onBeforeUnmount(() => {
 
     .menubar_button.is-active {
         background-color: rgba(0, 0, 0, .1)
+    }
+
+    .menubar_button:disabled {
+        pointer-events: none;
+        opacity: 0.5;
     }
 
     .editor {
