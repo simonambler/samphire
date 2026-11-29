@@ -17,7 +17,7 @@
 -->
 
 <template>
-    <div ref="root" :id="id" class="y-text" @focusin="isFocused = true" @focusout="handleFocusOut">
+    <div ref="root" :id="id" :class="['y-text', compact && 'y-text-compact']" @focusin="isFocused = true" @focusout="handleFocusOut">
         <div v-if="editor" :class="{ 'menubar': true, 'is-focused': isFocused, 'is-hidden': !isFocused }" @mousedown.prevent>
             <button class="menubar_button" :class="{ 'is-active': editor.isActive('bold') }" @click="editor.chain().focus().toggleBold().run()">
                 <font-awesome-icon icon="bold" />
@@ -92,6 +92,11 @@ const props = defineProps({
         type: String,
         required: false,
         default: null
+    },
+    compact: {
+        type: Boolean,
+        required: false,
+        default: false
     }
 });
 
@@ -242,6 +247,34 @@ onBeforeUnmount(() => {
         background-color: rgba(0, 0, 0, .18);
         box-shadow: 0 0 0 2px rgba(0, 0, 0, .18);
         transition: none;
+    }
+
+    .y-text-compact {
+        --y-text-padding: 2px;
+        --y-text-gap: 0.25rem;
+    }
+
+    .y-text-compact .editor {
+        margin: var(--y-text-padding);
+    }
+
+    .y-text-compact :deep(p) {
+        margin-block: var(--y-text-gap);
+    }
+
+    .y-text-compact :deep(h1),
+    .y-text-compact :deep(h2),
+    .y-text-compact :deep(h3) {
+        margin-block: calc(var(--y-text-gap) * 1.5);
+    }
+
+    .y-text-compact :deep(ul),
+    .y-text-compact :deep(ol) {
+        margin-block: var(--y-text-gap);
+    }
+
+    .y-text-compact :deep(li) {
+        margin-block: 0;
     }
 
 }
