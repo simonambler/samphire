@@ -25,22 +25,22 @@
         @click="openUploadDialog"
     >
         <active-slot></active-slot>
-    </div>
 
-    <div v-if="showUploadDialog" class="y-image-modal-overlay" @click.self="closeUploadDialog">
-        <div class="y-image-modal" role="dialog" aria-modal="true" aria-label="Upload image">
-            <h3>Upload image</h3>
-            <p class="y-image-modal-help">Select an image file to replace this image.</p>
-            <input
-                ref="fileInput"
-                class="y-image-file-input"
-                type="file"
-                accept="image/*"
-                @change="onFileChange"
-            />
-            <div class="y-image-modal-actions">
-                <button type="button" @click="closeUploadDialog" :disabled="isUploading">Cancel</button>
-                <button type="button" @click="uploadImage" :disabled="isUploading || !selectedFile">Upload</button>
+        <div v-if="showUploadDialog" class="y-image-modal-overlay" @click.self="closeUploadDialog">
+            <div class="y-image-modal" role="dialog" aria-modal="true" aria-label="Upload image">
+                <h3>Upload image</h3>
+                <p class="y-image-modal-help">Select an image file to replace this image.</p>
+                <input
+                    ref="fileInput"
+                    class="y-image-file-input"
+                    type="file"
+                    accept="image/*"
+                    @change="onFileChange"
+                />
+                <div class="y-image-modal-actions">
+                    <button type="button" @click="closeUploadDialog" :disabled="isUploading">Cancel</button>
+                    <button type="button" @click="uploadImage" :disabled="isUploading || !selectedFile">Upload</button>
+                </div>
             </div>
         </div>
     </div>
