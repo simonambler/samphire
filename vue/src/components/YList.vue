@@ -17,7 +17,7 @@
 -->
 
 <template>
-    <div :id="id" class="y-list" ref="sortable">
+    <div :id="id" :class="['y-list', expand && 'y-list-expanded']" ref="sortable">
         <div class="y-list-buttons">
             <button class="y-list-button" @click="toggleSelectMode">
                 <font-awesome-icon icon="skull-crossbones" />
@@ -58,6 +58,11 @@ const props = defineProps({
         type: String,
         required: false,
         default: null
+    },
+    expand: {
+        type: Boolean,
+        required: false,
+        default: false
     }
 });
 
@@ -164,6 +169,10 @@ provide('listSelection', selection);
         but not before the first or after the last item. */
     .y-list > :deep(.y-list-item + .y-list-item) {
         margin-block-start: var(--y-list-gap, 0);
+    }
+
+    .y-list-expanded > :deep(.y-list-item + .y-list-item) {
+        margin-block-start: var(--y-list-gap, 1.5rem);
     }
 
     .y-list-buttons {
