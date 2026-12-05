@@ -4,3 +4,6 @@ tmp/
 
 # Vite cache
 /vue/.vite/
+
+# GitHub configuration files
+.github/prompts/
