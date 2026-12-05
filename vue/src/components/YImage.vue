@@ -26,7 +26,7 @@
     >
         <active-slot></active-slot>
 
-        <div v-if="showUploadDialog" class="y-image-modal-overlay" @click.self="closeUploadDialog">
+        <div v-if="showUploadDialog" class="y-image-modal-overlay" @click.stop.self="closeUploadDialog">
             <div class="y-image-modal" role="dialog" aria-modal="true" aria-label="Upload image">
                 <h3>Upload image</h3>
                 <p class="y-image-modal-help">Select an image file to replace this image.</p>
